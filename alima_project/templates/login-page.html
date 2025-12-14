@@ -1,0 +1,56 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://cdn.boxicons.com/3.0.6/fonts/basic/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="{% static 'styles/style.css' %}">
+    <title>Login & Register</title>
+</head>
+
+<body>
+    <div class="main-box">
+        <div class="welcome-title">
+            <h1>Selamat Datang di ALIMA</h1>
+            <p>Al-Ashr Integrated Monitoring App</p>
+        </div>
+        <div class="wrapper">
+            <div class="form-header">
+                <div class="titles">
+                    <div class="title-login">Login</div>
+                </div>
+            </div>
+            <form action="{% url 'signin' %}" method="POST" class="login-form" autocomplete="off">
+                {% csrf_token %}
+                <div class="input-box">
+                    <input type="text" class="input-field" id="log-email" name="id" required>
+                    <label for="log-email" class="label">Id</label>
+                    <i class='bx  bx-user icon'></i>
+                </div>
+                <div class="input-box">
+                    <input type="password" class="input-field" id="log-pass" name="password" required>
+                    <label for="log-pass" class="label">Password</label>
+                    <i class='bx  bx-lock icon'></i>
+                </div>
+                <div class="form-cols">
+                    <div class="col-1"></div>
+                    <div class="col-2">
+                        <a href="#">Lupa password?</a>
+                    </div>
+                </div>
+                <div class="input-box">
+                    <button class="btn-submit" id="SignInBtn" type="submit">Masuk <i
+                            class='bx  bx-arrow-in-right-stroke-circle-half'></i></button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <script src="{% static 'js/index.js' %}"></script>
+</body>
+
+</html>

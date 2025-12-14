@@ -1,0 +1,263 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link href='https://cdn.boxicons.com/3.0.6/fonts/basic/boxicons.min.css' rel='stylesheet'>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="{% static 'styles/santri-dashboard.css' %}">
+</head>
+
+<body>
+
+    <div class="wrapper">
+        <aside id="sidebar">
+            <div class="d-flex justify-content-between p-4">
+                <div class="sidebar-logo">
+                    <a href="#">ALIMA</a>
+                </div>
+                <button class="toggle-btn border-0" type="button">
+                    <i id="icon" class='bx  bx-chevrons-right'></i>
+                </button>
+            </div>
+            <ul class="sidebar-nav">
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link">
+                        <i class='bx  bx-user-circle'></i>
+                        <span>Profile</span>
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link">
+                        <i class='bx  bx-layers'></i>
+                        <span>Task</span>
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link collapsed has-dropdown" data-bs-toggle="collapse"
+                        data-bs-target="#auth" aria-expanded="false" aria-controls="auth">
+                        <i class='bx  bx-bug'></i>
+                        <span>Auth</span>
+
+                    </a>
+                    <ul id="auth" class="sidebar-dropdown list-unstyled collapse" data-bs-parent="#sidebar">
+                        <li class="sidebar-item">
+                            <a href="#" class="sidebar-link">
+                                Login
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="#" class="sidebar-link">
+                                Register
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link collapsed has-dropdown" data-bs-toggle="collapse"
+                        data-bs-target="#multi" aria-expanded="false" aria-controls="multi">
+                        <i class='bx  bx-bar-chart-big'></i>
+                        <span>Multi Level</span>
+
+                    </a>
+                    <ul id="multi" class="sidebar-dropdown list-unstyled collapse" data-bs-parent="#sidebar">
+                        <li class="sidebar-item">
+                            <a href="#" class="sidebar-link collapsed has-dropdown" data-bs-toggle="collapse"
+                                data-bs-target="#multi-two" aria-expanded="false" aria-controls="multi-two">
+
+                                Two Links
+                            </a>
+                            <ul id="multi-two" class="sidebar-dropdown list-unstyled collapse">
+                                <li class="sidebar-item">
+                                    <a href="#" class="sidebar-link">Link</a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="#" class="sidebar-link">Link</a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link">
+                        <i class='bx  bx-bell-ring'></i>
+                        <span>Notification</span>
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link">
+                        <i class='bx  bx-cog'></i>
+                        <span>Setting</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <a href="{% url 'signout' %}" class="sidebar-link">
+                    <i class='bx  bx-arrow-out-left-square-half'></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+        <div class="main">
+            <nav class="navbar navbar-expand px-4 py-3">
+                <h3>Halo, {{ profile.nama }}</h3>
+                <div class="navbar-collapse collapse">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item dropdown">
+                            <a href="#" data-bs-toggle="dropdown" class="nav-icon pe-md-0">
+                                <img src="{% static 'images/Logo Al-Ashr (No BG).png' %}" alt=""
+                                    class="avatar img-fluid">
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-end rounded-0 border-0 shadow mt-3">
+                                <a href="#" class="dropdown-item">
+                                    <i class='bx  bx-bar-chart-big'></i>
+                                    <span>Analytics</span>
+                                </a>
+
+                                <a href="#" class="dropdown-item">
+                                    <i class='bx  bx-cog'></i>
+                                    <span>Setting</span>
+                                </a>
+
+                                <a href="#" class="dropdown-item">
+                                    <i class='bx  bx-message-circle-question-mark'></i>
+                                    <span>Help Center</span>
+                                </a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+            <main class="content px-3 py-4">
+                <div class="container-fluid">
+                    <div class="mb-3">
+                        <h3 class="fw-bold fs-4 mb-3">
+                            Permintaan Izin
+                        </h3>
+                        {% if not pending %}
+                        <div class="row">
+                            <p>Belum ada permintaan izin</p>
+                            <a href="{% url 'izin' %}">Buat permintaan izin</a>
+                        </div>
+
+                        {% else %}
+                        {% for p in pending %}
+                        <div class="row">
+                            <div class="col-12 col-md-4">
+                                <div class="card shadow">
+
+                                    <div class="card-body py-4">
+                                        <h6 class="mb-2 fw-bold">
+                                            {{ p.token }}
+                                        </h6>
+                                        <p class="fw-bold mb-2">
+                                            {{ p.santri.nama }}
+                                        </p>
+                                        <div class="mb-0">
+                                            <span class="badge text-success me-2">
+                                                Mulai
+                                            </span>
+                                            <span class="fw-bold">
+                                                {{ p.date_start }}
+                                            </span>
+                                            <span class="badge text-danger me-2">
+                                                Sampai
+                                            </span>
+                                            <span class="fw-bold">
+                                                {{ p.date_end }}
+                                            </span>
+                                        </div>
+                                        <div class="mb-0">
+                                            <span class="badge text-success me-2">
+                                                Jenis Izin
+                                            </span>
+                                            <span class="fw-bold">
+                                                {{ p.jenis_izin }}
+                                            </span>
+                                            <span class="badge text-danger me-2">
+                                                Status
+                                            </span>
+                                            <span class="fw-bold">
+                                                {{ p.status }}
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        </div>
+                        {% endfor %}
+                        {% endif %}
+                        <h3 class="fw-bold fs-4 mb-3">
+                            Daftar Izin
+                        </h3>
+                        <div class="row">
+                            {% for t in not_pending %}
+                            <div class="col-12 col-md-4">
+                                <div class="card shadow">
+
+                                    <div class="card-body py-4">
+                                        <h6 class="mb-2 fw-bold">
+                                            {{ t.token }}
+                                        </h6>
+                                        <p class="fw-bold mb-2">
+                                            {{ t.santri.nama }}
+                                        </p>
+                                        <div class="mb-0">
+                                            <span class="badge text-success me-2">
+                                                Mulai
+                                            </span>
+                                            <span class="fw-bold">
+                                                {{ t.date_start }}
+                                            </span>
+                                            <span class="badge text-danger me-2">
+                                                Sampai
+                                            </span>
+                                            <span class="fw-bold">
+                                                {{ t.date_end }}
+                                            </span>
+                                        </div>
+                                        <div class="mb-0">
+                                            <span class="badge text-success me-2">
+                                                Jenis Izin
+                                            </span>
+                                            <span class="fw-bold">
+                                                {{ t.jenis_izin }}
+                                            </span>
+                                            <span class="badge text-danger me-2">
+                                                Status
+                                            </span>
+                                            <span class="fw-bold">
+                                                {{ t.status }}
+                                            </span>
+                                        </div>
+                                        <div class="mb-0">
+
+                                            <img src="{{ t.qr_image.url }}" width="120" alt="">
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="{% static 'js/santri-dashboard.js' %}"></script>
+</body>
+
+</html>
